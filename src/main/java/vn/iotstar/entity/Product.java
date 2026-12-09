@@ -1,6 +1,5 @@
 package vn.iotstar.entity;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -59,7 +58,6 @@ public class Product implements Serializable {
     @Column(nullable = false)
     private short status;
 
-    @JsonIgnore
     @ManyToOne
     @JoinColumn(name = "categoryId")
     private Category category;

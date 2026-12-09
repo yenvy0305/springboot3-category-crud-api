@@ -52,7 +52,7 @@ public class CategoryAPIController {
     @PostMapping(value = "/addCategory", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<Response> addCategory(
             @RequestParam("categoryName") String categoryName,
-            @RequestParam("icon") MultipartFile icon) {
+    		@RequestParam(value = "icon", required = false) MultipartFile icon)	{
         if (!StringUtils.hasText(categoryName)) {
             return badRequest("Tên Category không được để trống");
         }
